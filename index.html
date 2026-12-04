@@ -66,6 +66,20 @@
   .tab[aria-selected="true"] { background: var(--brand-tint); color: var(--brand); }
   .tab .short { display: none; }
   .tab-sep { width: 1px; align-self: stretch; margin: 6px 6px; background: var(--line); }
+  button.brand { border: 0; background: transparent; color: var(--ink); font: inherit; font-weight: 500; font-size: 15px; cursor: pointer; padding: 4px 8px 4px 4px; margin-left: -4px; border-radius: 9px; }
+  button.brand:hover { background: var(--hover-strong); }
+
+  /* Start over dialog */
+  .dialog-back { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; background: rgba(0, 0, 0, 0.5); }
+  .dialog { width: min(460px, 100%); padding: 22px 24px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
+  .dialog h2 { margin: 0 0 8px; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }
+  .dialog p { margin: 0 0 12px; color: var(--muted); font-size: 15px; line-height: 1.55; }
+  .dialog .keep { color: var(--ink); }
+  .dialog .actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+  .dialog button { font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 8px; cursor: pointer; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+  .dialog button:hover { background: var(--hover-strong); }
+  .dialog button.danger { border-color: var(--bad); color: var(--bad); }
+  .dialog button.danger:hover { background: var(--bad-tint); }
   .grow { flex: 1; }
   .icon-btn { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer; flex-shrink: 0; }
   .icon-btn:hover { background: var(--hover-strong); color: var(--ink); }
@@ -115,7 +129,7 @@
 </head>
 <body>
 <header class="appbar">
-  <span class="brand"><span class="brand-mark"><svg class="i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span><span>LM Studio Lab</span></span>
+  <button type="button" class="brand" id="homeBtn" title="Start over" aria-haspopup="dialog"><span class="brand-mark"><svg class="i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span><span>LM Studio Lab</span></button>
   <nav class="tabs" role="tablist" aria-label="LM Studio Lab">
     <button type="button" class="tab" role="tab" id="tab-wiki" data-tool="wiki" aria-controls="tool-wiki" aria-selected="false"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h14"/><path d="M8 7h8"/></svg><span class="long">Lab Wiki</span><span class="short">Wiki</span></button>
     <span class="tab-sep" aria-hidden="true"></span>
@@ -402,12 +416,6 @@
     &lt;button type=&quot;button&quot; class=&quot;search-btn&quot; data-open-search&gt;&lt;svg class=&quot;i &quot; width=&quot;15&quot; height=&quot;15&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;11&quot; cy=&quot;11&quot; r=&quot;7&quot;/&gt;&lt;path d=&quot;m20 20-3.5-3.5&quot;/&gt;&lt;/svg&gt;&lt;span&gt;Search&lt;/span&gt;&lt;span class=&quot;keys&quot;&gt;&lt;kbd&gt;Ctrl&lt;/kbd&gt;&lt;kbd&gt;K&lt;/kbd&gt;&lt;/span&gt;&lt;/button&gt;
   &lt;/div&gt;
   &lt;nav class=&quot;sb-nav&quot;&gt;
-      &lt;p class=&quot;nav-group&quot;&gt;Lab Toolkit&lt;/p&gt;
-      &lt;a class=&quot;nav-link&quot; href=&quot;#toolkit&quot; data-nopager&gt;Toolkit Overview&lt;/a&gt;
-      &lt;a class=&quot;nav-link nav-tool&quot; href=&quot;#toolkit-explorer&quot; data-tool=&quot;explorer&quot; data-nopager title=&quot;Opens in the bar at the top&quot;&gt;API Explorer&lt;svg class=&quot;i&quot; width=&quot;13&quot; height=&quot;13&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M7 17 17 7&quot;/&gt;&lt;path d=&quot;M8 7h9v9&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;
-      &lt;a class=&quot;nav-link nav-tool&quot; href=&quot;#toolkit-prompt-builder&quot; data-tool=&quot;builder&quot; data-nopager title=&quot;Opens in the bar at the top&quot;&gt;Prompt Builder&lt;svg class=&quot;i&quot; width=&quot;13&quot; height=&quot;13&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M7 17 17 7&quot;/&gt;&lt;path d=&quot;M8 7h9v9&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;
-      &lt;a class=&quot;nav-link nav-tool&quot; href=&quot;#toolkit-knowledge-base&quot; data-tool=&quot;kb&quot; data-nopager title=&quot;Opens in the bar at the top&quot;&gt;Knowledge Base Builder&lt;svg class=&quot;i&quot; width=&quot;13&quot; height=&quot;13&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M7 17 17 7&quot;/&gt;&lt;path d=&quot;M8 7h9v9&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;
-      &lt;a class=&quot;nav-link nav-tool&quot; href=&quot;#toolkit-chatbot-shell&quot; data-tool=&quot;shell&quot; data-nopager title=&quot;Opens in the bar at the top&quot;&gt;Chatbot Shell&lt;svg class=&quot;i&quot; width=&quot;13&quot; height=&quot;13&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M7 17 17 7&quot;/&gt;&lt;path d=&quot;M8 7h9v9&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;
       &lt;p class=&quot;nav-group&quot;&gt;Getting Started&lt;/p&gt;
       &lt;a class=&quot;nav-link&quot; href=&quot;#start-here&quot;&gt;Start Here&lt;/a&gt;
       &lt;a class=&quot;nav-link&quot; href=&quot;#lab-rules&quot;&gt;Lab Rules&lt;/a&gt;
@@ -417,6 +425,12 @@
       &lt;a class=&quot;nav-link&quot; href=&quot;#get-around&quot;&gt;Find Your Way Around&lt;/a&gt;
       &lt;a class=&quot;nav-link&quot; href=&quot;#language-theme&quot;&gt;Language And Color Theme&lt;/a&gt;
       &lt;a class=&quot;nav-link&quot; href=&quot;#offline&quot;&gt;What Works Offline&lt;/a&gt;
+      &lt;p class=&quot;nav-group&quot;&gt;Lab Toolkit&lt;/p&gt;
+      &lt;a class=&quot;nav-link&quot; href=&quot;#toolkit&quot; data-nopager&gt;Toolkit Overview&lt;/a&gt;
+      &lt;a class=&quot;nav-link nav-tool&quot; href=&quot;#toolkit-explorer&quot; data-tool=&quot;explorer&quot; data-nopager title=&quot;Opens in the bar at the top&quot;&gt;API Explorer&lt;svg class=&quot;i&quot; width=&quot;13&quot; height=&quot;13&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M7 17 17 7&quot;/&gt;&lt;path d=&quot;M8 7h9v9&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;
+      &lt;a class=&quot;nav-link nav-tool&quot; href=&quot;#toolkit-prompt-builder&quot; data-tool=&quot;builder&quot; data-nopager title=&quot;Opens in the bar at the top&quot;&gt;Prompt Builder&lt;svg class=&quot;i&quot; width=&quot;13&quot; height=&quot;13&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M7 17 17 7&quot;/&gt;&lt;path d=&quot;M8 7h9v9&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;
+      &lt;a class=&quot;nav-link nav-tool&quot; href=&quot;#toolkit-knowledge-base&quot; data-tool=&quot;kb&quot; data-nopager title=&quot;Opens in the bar at the top&quot;&gt;Knowledge Base Builder&lt;svg class=&quot;i&quot; width=&quot;13&quot; height=&quot;13&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M7 17 17 7&quot;/&gt;&lt;path d=&quot;M8 7h9v9&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;
+      &lt;a class=&quot;nav-link nav-tool&quot; href=&quot;#toolkit-chatbot-shell&quot; data-tool=&quot;shell&quot; data-nopager title=&quot;Opens in the bar at the top&quot;&gt;Chatbot Shell&lt;svg class=&quot;i&quot; width=&quot;13&quot; height=&quot;13&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M7 17 17 7&quot;/&gt;&lt;path d=&quot;M8 7h9v9&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;
       &lt;p class=&quot;nav-group&quot;&gt;Models And Hardware&lt;/p&gt;
       &lt;a class=&quot;nav-link&quot; href=&quot;#model-listing&quot;&gt;Read A Model Listing&lt;/a&gt;
       &lt;a class=&quot;nav-link&quot; href=&quot;#approved-models&quot;&gt;Approved Models&lt;/a&gt;
@@ -5725,6 +5739,18 @@ print(result)&lt;/code&gt;&lt;/pre&gt;&lt;button class=&quot;copy&quot; type=&qu
 "></iframe>
 </main>
 
+<div class="dialog-back" id="resetBack" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="resetTitle" aria-describedby="resetText">
+    <h2 id="resetTitle">Start over?</h2>
+    <p id="resetText">This clears your work in every tool: your Prompt Builder draft, your knowledge base, and everything in the API Explorer and Chatbot Shell. Then the Lab Wiki opens on its start page, like the first time you opened it.</p>
+    <p class="keep">Save anything you want to keep first: <strong>Save my work</strong>, <strong>Download .txt</strong> or <strong>Save chatbot file</strong>.</p>
+    <div class="actions">
+      <button type="button" id="resetCancel">Cancel</button>
+      <button type="button" class="danger" id="resetYes">Start over</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite" hidden>
   <span id="toastText"></span>
   <button type="button" class="act" id="toastUndo" hidden>Undo</button>
@@ -5782,6 +5808,20 @@ print(result)&lt;/code&gt;&lt;/pre&gt;&lt;button class=&quot;copy&quot; type=&qu
   if (!start) { try { start = localStorage.getItem(TAB_KEY) || TOOLS[0]; } catch (e) { start = TOOLS[0]; } }
   show(start);
   window.addEventListener("hashchange", function () { var t = fromAddress(); if (t) show(t); });
+
+  /* ---------- Start over: the logo clears every tool and reopens like a first visit ---------- */
+  var SAVED_WORK = ["lmtoolkit-tab", "system-prompt-builder-draft", "kb-builder-draft", "kb-builder-ai", "kb-builder-expect"];
+  function openReset() { $("resetBack").hidden = false; $("resetCancel").focus(); }
+  function closeReset() { $("resetBack").hidden = true; $("homeBtn").focus(); }
+  $("homeBtn").addEventListener("click", openReset);
+  $("resetCancel").addEventListener("click", closeReset);
+  $("resetBack").addEventListener("click", function (e) { if (e.target === $("resetBack")) closeReset(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("resetBack").hidden) closeReset(); });
+  $("resetYes").addEventListener("click", function () {
+    SAVED_WORK.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    location.reload();
+  });
 
   /* ---------- light/dark for the toolkit and every tool ---------- */
   $("themeBtn").addEventListener("click", function () {
