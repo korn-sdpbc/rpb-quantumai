@@ -1014,7 +1014,7 @@
       &lt;div&gt;Tokens ≈ characters ÷ 4, or words × 4 ÷ 3&lt;/div&gt;
     &lt;/div&gt;
     &lt;p&gt;Then add about 20% spare, because these are estimates, and round up to a standard size such as 4096, 8192 or 16384. In Mode A, also keep the knowledge base under 50% of the context.&lt;/p&gt;
-    &lt;p&gt;You don’t have to do the math. In the &lt;a href=&quot;#toolkit-knowledge-base&quot;&gt;Knowledge Base Builder&lt;/a&gt;, &lt;strong&gt;What should I set?&lt;/strong&gt; works it out from your knowledge base and sends both numbers to the Chatbot Shell. The Shell’s Settings then show how your context gets used and how many back-and-forths fit.&lt;/p&gt;
+    &lt;p&gt;You don’t have to do the math. In the &lt;a href=&quot;#toolkit-knowledge-base&quot;&gt;Knowledge Base Builder&lt;/a&gt;, &lt;strong&gt;What should I set?&lt;/strong&gt; works it out from your knowledge base, suggests Mode A or Mode B, and sends the numbers and the mode to the Chatbot Shell. The Shell’s Settings then show how your context gets used and how many back-and-forths fit.&lt;/p&gt;
     &lt;p&gt;&lt;a class=&quot;open-tool&quot; href=&quot;#toolkit-knowledge-base&quot;&gt;&lt;svg class=&quot;i&quot; width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z&quot;/&gt;&lt;path d=&quot;M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z&quot;/&gt;&lt;/svg&gt;Open the Knowledge Base Builder&lt;/a&gt;&lt;/p&gt;
     &lt;h2 class=&quot;sec&quot; id=&quot;context-length--signs-a-setting-is-wrong&quot;&gt;Signs a setting is wrong&lt;/h2&gt;
     &lt;div class=&quot;tablewrap&quot;&gt;&lt;table&gt;
@@ -1498,6 +1498,7 @@
     &lt;/table&gt;&lt;/div&gt;
     &lt;h2 class=&quot;sec&quot; id=&quot;chatbot-shell--mode-a-and-mode-b&quot;&gt;Mode A and Mode B&lt;/h2&gt;
     &lt;p&gt;In Mode A, the model reads your whole knowledge base with every message, so first answers slow down as the knowledge base grows. Mode B is the optional experiment at the end of Phase 5, where the model has to search the knowledge base with tool calls. Compare its score and response times with your best Mode A version.&lt;/p&gt;
+    &lt;p&gt;Not sure which to use? &lt;strong&gt;What should I set?&lt;/strong&gt; in the &lt;a href=&quot;#toolkit-knowledge-base&quot;&gt;Knowledge Base Builder&lt;/a&gt; suggests one. It picks Mode A whenever your knowledge base fits in an 8,192-token context. For bigger ones, it compares what each mode needs and checks that your sections are short and split by topic, which Mode B’s search depends on.&lt;/p&gt;
     &lt;div class=&quot;callout warn&quot;&gt;&lt;p&gt;&lt;strong&gt;Long conversations drift.&lt;/strong&gt; Rules slip and answers slow down as the context fills. The shell warns you at 85% full; start a new conversation.&lt;/p&gt;&lt;/div&gt;
     &lt;div class=&quot;callout&quot;&gt;&lt;p&gt;A saved chatbot file stores your prompt and knowledge base as plain text. Anyone who opens it can select Edit chatbot and read them, so keep private information out.&lt;/p&gt;&lt;/div&gt;
   &lt;/div&gt;
@@ -4623,6 +4624,16 @@ print(result)&lt;/code&gt;&lt;/pre&gt;&lt;button class=&quot;copy&quot; type=&qu
   .fit .why.small { margin: 2px 0 12px !important; }
   .fit.flash { border-color: var(--brand-solid); box-shadow: 0 0 0 3px var(--brand-tint); transition: box-shadow 0.3s, border-color 0.3s; }
   .fit-out { margin: 0 0 12px; }
+  .fit-mode { margin: 0 0 10px; padding: 12px 14px; border: 1px solid var(--line); border-left: 3px solid var(--brand-solid); border-radius: 10px; background: var(--brand-tint); }
+  .fit-mode-h { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; }
+  .fit-mode-h .k { font-size: 13px; color: var(--muted); }
+  .fit-mode-h strong { font-size: 1.05rem; color: var(--brand); font-weight: 600; }
+  .fit-mode-h .act { margin-left: auto; padding: 3px 10px; font-size: 13px; }
+  .fit-mode-facts { margin: 4px 0 8px; font-size: 13px; color: var(--muted); font-family: var(--f-mono); }
+  .fit-mode ul { margin: 0; padding-left: 1.2em; font-size: 14.5px; line-height: 1.55; }
+  .fit-mode li { margin: 3px 0; }
+  .fit-mode li::marker { color: var(--brand); }
+  .fit-mode li.caution::marker { color: var(--accent); }
   .fit-out:empty { display: none; }
   .fit-rec { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 10px; }
   .fit-rec div { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
@@ -4831,7 +4842,7 @@ print(result)&lt;/code&gt;&lt;/pre&gt;&lt;button class=&quot;copy&quot; type=&qu
 
       &lt;section class=&quot;card fit&quot; id=&quot;fitCard&quot;&gt;
         &lt;h2&gt;What should I set?&lt;/h2&gt;
-        &lt;p class=&quot;why&quot;&gt;Works out the context length to load your model with, and the max response tokens for the Chatbot Shell, from the size of your knowledge base.&lt;/p&gt;
+        &lt;p class=&quot;why&quot;&gt;Suggests Mode A or Mode B, and works out the context length to load your model with and the max response tokens for the Chatbot Shell, from your knowledge base.&lt;/p&gt;
         &lt;div class=&quot;fitgrid&quot;&gt;
           &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;fitMode&quot;&gt;Chatbot Shell mode&lt;/label&gt;
             &lt;select id=&quot;fitMode&quot;&gt;
@@ -4870,7 +4881,7 @@ print(result)&lt;/code&gt;&lt;/pre&gt;&lt;button class=&quot;copy&quot; type=&qu
               &lt;li&gt;Change &lt;strong&gt;Context Length&lt;/strong&gt;. The panel also shows the most your model supports; don’t go above it.&lt;/li&gt;
               &lt;li&gt;Select &lt;strong&gt;Reload to apply changes&lt;/strong&gt;.&lt;/li&gt;
             &lt;/ol&gt;
-            &lt;p&gt;&lt;strong&gt;Max response tokens is set in the Chatbot Shell&lt;/strong&gt;, in step 4, Settings. Type the context length there too, so its warnings match the model.&lt;/p&gt;
+            &lt;p&gt;&lt;strong&gt;Max response tokens and the mode are set in the Chatbot Shell&lt;/strong&gt;, in step 4, Settings. Type the context length there too, so its warnings match the model. Send to Chatbot Shell fills in all three.&lt;/p&gt;
           &lt;/div&gt;
         &lt;/details&gt;
       &lt;/section&gt;
@@ -5771,8 +5782,9 @@ print(result)&lt;/code&gt;&lt;/pre&gt;&lt;button class=&quot;copy&quot; type=&qu
     };
   }
   var lastFit = null;
-  function computeFit() {
+  function computeFit(mode) {
     var f = fitInputs();
+    if (mode === &quot;A&quot; || mode === &quot;B&quot;) f.mode = mode;
     var kbT = f.mode === &quot;A&quot; ? Math.ceil(kb.value.length / 4) + 20 : 0;
     var sysT = Math.ceil(f.sysWords * 4 / 3) + (f.mode === &quot;B&quot; ? MODE_B_RULES_TOKENS : 0);
     var perTurn = 50 + Math.round(f.ans * 0.6) + (f.mode === &quot;B&quot; ? MODE_B_SEARCH : 0);
@@ -5782,6 +5794,72 @@ print(result)&lt;/code&gt;&lt;/pre&gt;&lt;button class=&quot;copy&quot; type=&qu
     var need = raw + spare;
     if (f.mode === &quot;A&quot;) need = Math.max(need, kbT * 2);
     return { f: f, kbT: kbT, sysT: sysT, perTurn: perTurn, convT: convT, spare: spare, raw: raw, need: need, ctx: roundCtx(need), maxTokens: f.ans };
+  }
+  /* Which mode fits this knowledge base? Mode A is the most reliable, so it wins whenever it fits in 8,192
+     (the most students should use without asking their teacher). Above that, compare what each mode needs,
+     and check that the knowledge base is split well enough for Mode B&#x27;s section search. */
+  function suggestMode() {
+    var a = computeFit(&quot;A&quot;), b = computeFit(&quot;B&quot;), p = parseKb(kb.value), secs = p.secs;
+    var long = secs.filter(function (x) { return x.chars &gt; MODE_B_LIMIT; }).length;
+    var tokens = Math.ceil(kb.value.length / 4);
+    var res = { a: a, b: b, secs: secs.length, long: long, tokens: tokens, reasons: [], cautions: [] };
+    var bSaves = b.ctx &lt; a.ctx;
+    if (!secs.length) {
+      res.pick = &quot;A&quot;; res.label = &quot;Mode A&quot;;
+      res.reasons.push(&quot;Your knowledge base has no # headings yet. Mode B searches it section by section, so it can’t work without them.&quot;);
+      if (a.ctx &gt; 8192) res.cautions.push(&quot;Mode A needs &quot; + fmt(a.ctx) + &quot; here. Trim it, and add # headings so Mode B becomes an option.&quot;);
+      return res;
+    }
+    if (a.ctx &lt;= 8192) {
+      res.pick = &quot;A&quot;; res.label = &quot;Mode A&quot;;
+      res.reasons.push(&quot;Everything fits in &quot; + fmt(a.ctx) + &quot; tokens of context, so the model can read the whole knowledge base with every question. That’s the most reliable way, especially for small models.&quot;);
+      res.reasons.push(bSaves ? &quot;Mode B would need &quot; + fmt(b.ctx) + &quot;, but it adds search mistakes, so the savings aren’t worth it at this size.&quot;
+        : &quot;Mode B wouldn’t save room: each search brings back up to &quot; + fmt(MODE_B_SEARCH) + &quot; tokens, so it would need &quot; + fmt(b.ctx) + &quot; too.&quot;);
+    } else if (a.ctx &lt;= 16384 || !bSaves) {
+      res.pick = &quot;A&quot;; res.label = &quot;Mode A, if you can fit it&quot;;
+      res.reasons.push(&quot;Mode A needs &quot; + fmt(a.ctx) + &quot;, which is more than 8,192. Check with your teacher before going that high.&quot;);
+      res.reasons.push(&quot;First, try trimming what your users won’t ask about. Getting the knowledge base under about &quot; + fmt(trimTarget(a)) + &quot; tokens brings Mode A back to 8,192.&quot;);
+      if (bSaves) res.reasons.push(&quot;If you can’t trim it and can’t go higher, try Mode B. It needs only &quot; + fmt(b.ctx) + &quot;.&quot;);
+    } else {
+      res.pick = &quot;B&quot;; res.label = &quot;Mode B, or trim for Mode A&quot;;
+      res.reasons.push(&quot;At about &quot; + fmt(tokens) + &quot; tokens, Mode A would need a &quot; + fmt(a.ctx) + &quot;-token context. That uses a lot of RAM, and the first answer of every question gets slow.&quot;);
+      res.reasons.push(&quot;Mode B sends only the sections that match each question, so it needs about &quot; + fmt(b.ctx) + &quot;.&quot;);
+      res.reasons.push(&quot;Trimming the knowledge base for Mode A is still worth trying first: Mode A is more reliable.&quot;);
+    }
+    if (res.pick === &quot;B&quot; &amp;&amp; (secs.length &lt; 6 || long &gt; secs.length / 2)) res.label = &quot;Split it into topics, then Mode B&quot;;
+    if (res.pick === &quot;B&quot; || bSaves &amp;&amp; a.ctx &gt; 8192) {
+      if (long) res.cautions.push(&quot;Split the &quot; + long + plural(long, &quot; section&quot;, &quot; sections&quot;) + &quot; over 1,500 characters first. Mode B only reads the first 1,500 characters of a section.&quot;);
+      if (secs.length &lt; 6) res.cautions.push(&quot;With only &quot; + secs.length + plural(secs.length, &quot; section&quot;) + &quot;, each search brings back most of the knowledge base. Split it into smaller topics so Mode B can pick the right ones.&quot;);
+      res.cautions.push(&quot;Mode B is the experimental option: small models sometimes skip the search or call it wrong. Run your tests in both modes and compare.&quot;);
+    }
+    return res;
+  }
+  /* the largest knowledge base (in tokens) that keeps Mode A at 8,192 with the same answer length and turns */
+  function trimTarget(a) {
+    var room = Math.floor(8192 / 1.2) - (a.raw - a.kbT);
+    return Math.max(0, Math.floor(Math.min(room, 4096) / 100) * 100);
+  }
+  function modeSuggestion(current) {
+    var m = suggestMode();
+    var box = document.createElement(&quot;div&quot;); box.className = &quot;fit-mode&quot;;
+    var h = document.createElement(&quot;p&quot;); h.className = &quot;fit-mode-h&quot;;
+    var k = document.createElement(&quot;span&quot;); k.className = &quot;k&quot;; k.textContent = &quot;Suggested mode&quot;;
+    var v = document.createElement(&quot;strong&quot;); v.textContent = m.label;
+    h.appendChild(k); h.appendChild(v);
+    if (m.pick !== current) {
+      var use = document.createElement(&quot;button&quot;); use.type = &quot;button&quot;; use.className = &quot;act&quot;; use.textContent = &quot;Use Mode &quot; + m.pick;
+      use.addEventListener(&quot;click&quot;, function () { $(&quot;fitMode&quot;).value = m.pick; fitChanged(); fitSay(&quot;Calculator switched to Mode &quot; + m.pick + &quot;. Send to Chatbot Shell sets the Shell to it too.&quot;); });
+      h.appendChild(use);
+    }
+    box.appendChild(h);
+    var facts = document.createElement(&quot;p&quot;); facts.className = &quot;fit-mode-facts&quot;;
+    facts.textContent = fmt(m.secs) + plural(m.secs, &quot; section&quot;) + &quot; · about &quot; + fmt(m.tokens) + &quot; tokens · Mode A needs &quot; + fmt(m.a.ctx) + &quot; · Mode B needs &quot; + fmt(m.b.ctx);
+    box.appendChild(facts);
+    var ul = document.createElement(&quot;ul&quot;);
+    m.reasons.forEach(function (t) { var li = document.createElement(&quot;li&quot;); li.textContent = t; ul.appendChild(li); });
+    m.cautions.forEach(function (t) { var li = document.createElement(&quot;li&quot;); li.className = &quot;caution&quot;; li.textContent = t; ul.appendChild(li); });
+    box.appendChild(ul);
+    return box;
   }
   function renderFit() {
     var out = $(&quot;fitOut&quot;);
@@ -5798,6 +5876,7 @@ print(result)&lt;/code&gt;&lt;/pre&gt;&lt;button class=&quot;copy&quot; type=&qu
     var r = computeFit(), f = r.f;
     lastFit = r;
     var cur = parseInt($(&quot;ctx&quot;).value, 10) || 4096;
+    out.appendChild(modeSuggestion(f.mode));
 
     var rec = document.createElement(&quot;div&quot;); rec.className = &quot;fit-rec&quot;;
     [[&quot;Context length&quot;, fmt(r.ctx), &quot;Set in LM Studio&quot;], [&quot;Max response tokens&quot;, fmt(r.maxTokens), &quot;Set in the Chatbot Shell&quot;]].forEach(function (x) {
@@ -5828,7 +5907,6 @@ print(result)&lt;/code&gt;&lt;/pre&gt;&lt;button class=&quot;copy&quot; type=&qu
     if (f.mode === &quot;A&quot; &amp;&amp; r.need &gt; r.raw + r.spare) note(&quot;todo&quot;, &quot;Rounded up so the knowledge base stays under 50% of the context, the same goal as the check below.&quot;);
     if (r.ctx &gt; 32768) note(&quot;bad&quot;, &quot;That’s too big for most computers. Trim the knowledge base&quot; + (f.mode === &quot;A&quot; ? &quot;, or try Mode B&quot; : &quot;&quot;) + &quot;.&quot;);
     else if (r.ctx &gt; 8192) note(&quot;warn&quot;, &quot;A bigger context uses more RAM&quot; + (f.mode === &quot;A&quot; ? &quot; and slows the first answer, because the model reads the whole knowledge base with every message&quot; : &quot;&quot;) + &quot;. If the model won’t load or gets very slow, trim the knowledge base&quot; + (f.mode === &quot;A&quot; ? &quot; or try Mode B&quot; : &quot;&quot;) + &quot;. Check with your teacher before going this high.&quot;);
-    if (f.mode === &quot;A&quot; &amp;&amp; r.kbT &gt; 6000 &amp;&amp; r.ctx &lt;= 32768) note(&quot;todo&quot;, &quot;Your knowledge base is large. Mode B only sends the sections that match each question, so it needs less room, but small models make more mistakes with it.&quot;);
     if (cur &lt; r.ctx) note(&quot;warn&quot;, &quot;The context length next to your knowledge base is &quot; + fmt(cur) + &quot;, which is less than this. Select Use this context length here to update the check.&quot;);
     else if (cur &gt; r.ctx) note(&quot;good&quot;, &quot;Your current setting of &quot; + fmt(cur) + &quot; is already enough. You can keep it, or go down to &quot; + fmt(r.ctx) + &quot; to save RAM.&quot;);
     else note(&quot;good&quot;, &quot;Matches the context length next to your knowledge base.&quot;);
@@ -5872,7 +5950,7 @@ print(result)&lt;/code&gt;&lt;/pre&gt;&lt;button class=&quot;copy&quot; type=&qu
   $(&quot;fitSend&quot;).addEventListener(&quot;click&quot;, function () {
     if (!lastFit) { fitSay(&quot;Add your knowledge base first.&quot;, true); return; }
     if (window.parent === window) { fitSay(&quot;Sending works inside the LM Studio Lab site. Type the numbers into the Chatbot Shell instead.&quot;, true); return; }
-    window.parent.postMessage({ lmToolkit: &quot;send-settings&quot;, maxTokens: lastFit.maxTokens, contextLength: lastFit.ctx }, &quot;*&quot;);
+    window.parent.postMessage({ lmToolkit: &quot;send-settings&quot;, maxTokens: lastFit.maxTokens, contextLength: lastFit.ctx, mode: lastFit.f.mode }, &quot;*&quot;);
   });
 
   /* LM Studio Lab site: &quot;My work&quot; saves and reopens everything at once */
@@ -6889,10 +6967,11 @@ print(result)&lt;/code&gt;&lt;/pre&gt;&lt;button class=&quot;copy&quot; type=&qu
     /* &quot;My work&quot; and the Test Runner read the chatbot as it is right now, saved or not */
     if (d.lmToolkit === &quot;get-state&quot;) { window.parent.postMessage({ lmToolkit: &quot;state&quot;, id: d.id, data: readBuilder() }, &quot;*&quot;); return; }
     if (d.lmToolkit === &quot;set-state&quot; &amp;&amp; d.data &amp;&amp; typeof d.data === &quot;object&quot;) { openBuilder(defaults(d.data)); return; }
-    /* the Knowledge Base Builder&#x27;s calculator sends max response tokens and context length */
+    /* the Knowledge Base Builder&#x27;s calculator sends max response tokens, context length and mode */
     if (d.lmToolkit === &quot;set-settings&quot;) {
       if ($(&quot;builder&quot;).hidden) openBuilder(cfg);
-      var prevSettings = { maxTokens: parseInt($(&quot;maxtok&quot;).value, 10) || 0, contextLength: parseInt($(&quot;ctx&quot;).value, 10) || 0 };
+      var prevSettings = { maxTokens: parseInt($(&quot;maxtok&quot;).value, 10) || 0, contextLength: parseInt($(&quot;ctx&quot;).value, 10) || 0, mode: document.querySelector(&#x27;input[name=&quot;mode&quot;]:checked&#x27;).value };
+      if (d.mode === &quot;A&quot; || d.mode === &quot;B&quot;) document.querySelector(&#x27;input[name=&quot;mode&quot;][value=&quot;&#x27; + d.mode + &#x27;&quot;]&#x27;).checked = true;
       var mt = parseInt(d.maxTokens, 10), cl = parseInt(d.contextLength, 10);
       if (mt &gt; 0) $(&quot;maxtok&quot;).value = mt;
       if (cl &gt; 0) $(&quot;ctx&quot;).value = cl;
@@ -6903,7 +6982,7 @@ print(result)&lt;/code&gt;&lt;/pre&gt;&lt;button class=&quot;copy&quot; type=&qu
         setTimeout(function () { f.classList.remove(&quot;just-filled&quot;); }, 2500);
       });
       if (!d.undo) $(&quot;s4&quot;).scrollIntoView({ block: &quot;start&quot; });
-      window.parent.postMessage({ lmToolkit: &quot;set-settings-done&quot;, previous: prevSettings, contextLength: parseInt($(&quot;ctx&quot;).value, 10), undo: !!d.undo }, &quot;*&quot;);
+      window.parent.postMessage({ lmToolkit: &quot;set-settings-done&quot;, previous: prevSettings, contextLength: parseInt($(&quot;ctx&quot;).value, 10), mode: document.querySelector(&#x27;input[name=&quot;mode&quot;]:checked&#x27;).value, modeChanged: prevSettings.mode !== document.querySelector(&#x27;input[name=&quot;mode&quot;]:checked&#x27;).value, undo: !!d.undo }, &quot;*&quot;);
       return;
     }
     if (!TOOLKIT_FIELDS[d.lmToolkit] || typeof d.text !== &quot;string&quot;) return;
@@ -7963,7 +8042,7 @@ print(result)&lt;/code&gt;&lt;/pre&gt;&lt;button class=&quot;copy&quot; type=&qu
     },
     kb: {
       name: "Knowledge Base Builder", tags: ["A3", "Capstone"],
-      before: ["No server needed. Your files stay on this computer.", "Use only sources your teacher approved.", "Aim for under 50% of your model’s context length.", "Use What should I set? to choose the context length and max response tokens."],
+      before: ["No server needed. Your files stay on this computer.", "Use only sources your teacher approved.", "Aim for under 50% of your model’s context length.", "Use What should I set? to choose the mode, context length and max response tokens."],
       pages: [["knowledge-base", "Build a clean knowledge base"], ["full-text-or-rag", "Full text or retrieval (RAG)"], ["grounding", "Keep answers grounded"], ["context-length", "Context length and tokens"], ["test-plan", "Test plan and failure causes"]],
       fixes: [["A PDF says “No text found”", "It’s a scanned picture. Get a text version, or type the facts in.", ""],
               ["Too big for Mode A", "Cut what your users won’t ask about, then measure again in the Chatbot Shell.", "knowledge-base"],
@@ -8181,17 +8260,18 @@ print(result)&lt;/code&gt;&lt;/pre&gt;&lt;button class=&quot;copy&quot; type=&qu
       });
     }
 
-    /* the Knowledge Base Builder's "What should I set?" sends max response tokens and context length to the Shell */
+    /* the Knowledge Base Builder's "What should I set?" sends max response tokens, context length and mode to the Shell */
     if (d.lmToolkit === "send-settings" && from("kb", e)) {
       show("shell");
-      post("shell", { lmToolkit: "set-settings", maxTokens: d.maxTokens, contextLength: d.contextLength });
+      post("shell", { lmToolkit: "set-settings", maxTokens: d.maxTokens, contextLength: d.contextLength, mode: d.mode });
     }
     if (d.lmToolkit === "set-settings-done" && from("shell", e)) {
       if (d.undo) { toast("Undone. The Chatbot Shell’s settings are back the way they were."); return; }
       var prevSet = d.previous && typeof d.previous === "object" ? d.previous : {};
       var ctxNow = Number(d.contextLength) ? Number(d.contextLength).toLocaleString("en-US") : "the same number";
-      toast("Settings sent. Now set Context Length to " + ctxNow + " in LM Studio: gear icon next to the model, then Reload to apply changes.", "", function () {
-        post("shell", { lmToolkit: "set-settings", maxTokens: prevSet.maxTokens, contextLength: prevSet.contextLength, undo: true });
+      var modeNote = d.modeChanged ? " The Shell is now in Mode " + d.mode + "." : "";
+      toast("Settings sent." + modeNote + " Now set Context Length to " + ctxNow + " in LM Studio: gear icon next to the model, then Reload to apply changes.", "", function () {
+        post("shell", { lmToolkit: "set-settings", maxTokens: prevSet.maxTokens, contextLength: prevSet.contextLength, mode: prevSet.mode, undo: true });
       });
     }
     /* the Shell's "Use the calculator" link opens it in the Knowledge Base tab */
