@@ -883,7 +883,7 @@
     &lt;h2 class=&quot;sec&quot; id=&quot;load-model--load-settings-you-ll-change&quot;&gt;Load settings you’ll change&lt;/h2&gt;
     &lt;div class=&quot;tablewrap&quot;&gt;&lt;table&gt;
       &lt;tr&gt;&lt;th&gt;Setting&lt;/th&gt;&lt;th&gt;What it does&lt;/th&gt;&lt;th&gt;When we change it&lt;/th&gt;&lt;/tr&gt;
-      &lt;tr&gt;&lt;td&gt;Context Length&lt;/td&gt;&lt;td&gt;How much text the model can hold at once. Bigger uses more RAM. See &lt;a href=&quot;#context-length&quot;&gt;Context length&lt;/a&gt;.&lt;/td&gt;&lt;td&gt;Assignment 3 sets 4096. Otherwise leave the default; don’t raise it.&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Context Length&lt;/td&gt;&lt;td&gt;How much text the model can hold at once. Bigger uses more RAM. See &lt;a href=&quot;#context-length&quot;&gt;Context length&lt;/a&gt;.&lt;/td&gt;&lt;td&gt;Assignment 3 sets 4096. In the capstone, set it to fit your knowledge base (see &lt;a href=&quot;#context-length--pick-a-context-length-for-your-chatbot&quot;&gt;Pick a context length for your chatbot&lt;/a&gt;).&lt;/td&gt;&lt;/tr&gt;
       &lt;tr&gt;&lt;td&gt;GPU Offload&lt;/td&gt;&lt;td&gt;How much of the model runs on the graphics chip instead of the CPU. 0 is CPU only; the maximum puts as much as possible on graphics.&lt;/td&gt;&lt;td&gt;Assignment 1, Part 4&lt;/td&gt;&lt;/tr&gt;
     &lt;/table&gt;&lt;/div&gt;
     &lt;figure class=&quot;shot&quot;&gt;
@@ -1000,6 +1000,31 @@
       &lt;li&gt;When a long chat starts to drag or forget its rules, start a new chat.&lt;/li&gt;
     &lt;/ul&gt;
     &lt;div class=&quot;callout&quot;&gt;&lt;p&gt;Assignment 3 asks everyone to load with Context Length 4096, so results are comparable across the class.&lt;/p&gt;&lt;/div&gt;
+    &lt;h2 class=&quot;sec&quot; id=&quot;context-length--two-settings-two-places&quot;&gt;Two settings, two places&lt;/h2&gt;
+    &lt;div class=&quot;tablewrap&quot;&gt;&lt;table&gt;
+      &lt;tr&gt;&lt;th&gt;Setting&lt;/th&gt;&lt;th&gt;What it controls&lt;/th&gt;&lt;th&gt;Where you set it&lt;/th&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Context Length&lt;/td&gt;&lt;td&gt;How much the model can hold at once&lt;/td&gt;&lt;td&gt;LM Studio’s load settings: click the gear icon to the left of the model name, change it, then select &lt;strong&gt;Reload to apply changes&lt;/strong&gt;. For the Chatbot Shell, type the same number in its Settings too, so its warnings match.&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Max response tokens&lt;/td&gt;&lt;td&gt;The longest answer the model can write. 400 tokens is about 300 words.&lt;/td&gt;&lt;td&gt;The Chatbot Shell’s Settings (in the API Explorer, it’s &lt;code&gt;max_tokens&lt;/code&gt; in the request)&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;&lt;/div&gt;
+    &lt;p&gt;The number in the Chatbot Shell doesn’t change the model. Only LM Studio’s load settings do.&lt;/p&gt;
+    &lt;h2 class=&quot;sec&quot; id=&quot;context-length--pick-a-context-length-for-your-chatbot&quot;&gt;Pick a context length for your chatbot&lt;/h2&gt;
+    &lt;p&gt;Everything the model reads and writes in one conversation has to fit in the context at the same time:&lt;/p&gt;
+    &lt;div class=&quot;formula&quot;&gt;
+      &lt;div&gt;Context needed ≈ instructions + knowledge base + the conversation so far + room for the answer&lt;/div&gt;
+      &lt;div&gt;Tokens ≈ characters ÷ 4, or words × 4 ÷ 3&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;p&gt;Then add about 20% spare, because these are estimates, and round up to a standard size such as 4096, 8192 or 16384. In Mode A, also keep the knowledge base under 50% of the context.&lt;/p&gt;
+    &lt;p&gt;You don’t have to do the math. In the &lt;a href=&quot;#toolkit-knowledge-base&quot;&gt;Knowledge Base Builder&lt;/a&gt;, &lt;strong&gt;What should I set?&lt;/strong&gt; works it out from your knowledge base and sends both numbers to the Chatbot Shell. The Shell’s Settings then show how your context gets used and how many back-and-forths fit.&lt;/p&gt;
+    &lt;p&gt;&lt;a class=&quot;open-tool&quot; href=&quot;#toolkit-knowledge-base&quot;&gt;&lt;svg class=&quot;i&quot; width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z&quot;/&gt;&lt;path d=&quot;M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z&quot;/&gt;&lt;/svg&gt;Open the Knowledge Base Builder&lt;/a&gt;&lt;/p&gt;
+    &lt;h2 class=&quot;sec&quot; id=&quot;context-length--signs-a-setting-is-wrong&quot;&gt;Signs a setting is wrong&lt;/h2&gt;
+    &lt;div class=&quot;tablewrap&quot;&gt;&lt;table&gt;
+      &lt;tr&gt;&lt;th&gt;What you see&lt;/th&gt;&lt;th&gt;What to change&lt;/th&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Answers stop mid-sentence, or the Shell says “hit the response length limit”&lt;/td&gt;&lt;td&gt;Raise Max response tokens&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;The Shell warns the context is 85% full after only a few messages&lt;/td&gt;&lt;td&gt;Raise Context Length in LM Studio and in the Shell, or trim the knowledge base&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;A server error that mentions the context or length&lt;/td&gt;&lt;td&gt;Same as above. Start a new conversation first.&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;The model won’t load, or gets very slow after you raised Context Length&lt;/td&gt;&lt;td&gt;Go back down. Trim the knowledge base or try Mode B instead.&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;&lt;/div&gt;
+    &lt;div class=&quot;callout warn&quot;&gt;&lt;p&gt;&lt;strong&gt;Bigger isn’t free.&lt;/strong&gt; A bigger context uses more RAM, and in Mode A the model reads the whole knowledge base with every message, so first answers slow down. Never go above the most your model supports, which LM Studio shows under Context Length. Check with your teacher before going above 8192.&lt;/p&gt;&lt;/div&gt;
     &lt;p class=&quot;more&quot;&gt;More in the official docs: &lt;a href=&quot;https://lmstudio.ai/docs/app/basics/rag&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Chat with documents&lt;/a&gt; (see Terminology)&lt;/p&gt;
   &lt;/div&gt;
   &lt;nav class=&quot;pager&quot; aria-label=&quot;Previous and next pages&quot;&gt;&lt;/nav&gt;
@@ -1459,7 +1484,7 @@
       &lt;tr&gt;&lt;td&gt;Identity&lt;/td&gt;&lt;td&gt;Enter your chatbot’s name and a welcome message that tells users what it can help with.&lt;/td&gt;&lt;/tr&gt;
       &lt;tr&gt;&lt;td&gt;Instructions&lt;/td&gt;&lt;td&gt;Write your system prompt. Start from the template on &lt;a href=&quot;#knowledge-base&quot;&gt;Build a clean knowledge base&lt;/a&gt;, or build it in the &lt;a href=&quot;#toolkit-prompt-builder&quot;&gt;Prompt Builder&lt;/a&gt; and select &lt;strong&gt;Send to Chatbot Shell&lt;/strong&gt;.&lt;/td&gt;&lt;/tr&gt;
       &lt;tr&gt;&lt;td&gt;Knowledge base&lt;/td&gt;&lt;td&gt;Build it in the &lt;a href=&quot;#toolkit-knowledge-base&quot;&gt;Knowledge Base Builder&lt;/a&gt; and select &lt;strong&gt;Send to Chatbot Shell&lt;/strong&gt;, or paste it in or load your .txt files. Then select &lt;strong&gt;Measure exact size&lt;/strong&gt;.&lt;/td&gt;&lt;/tr&gt;
-      &lt;tr&gt;&lt;td&gt;Settings&lt;/td&gt;&lt;td&gt;Temperature between 0.2 and 0.4. Context length set to the value your teacher used when loading the model. Keep &lt;strong&gt;Mode A&lt;/strong&gt;.&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Settings&lt;/td&gt;&lt;td&gt;Temperature between 0.2 and 0.4. Max response tokens and context length from &lt;strong&gt;What should I set?&lt;/strong&gt; in the Knowledge Base Builder (it can send them here), with the same Context Length set in LM Studio. Keep &lt;strong&gt;Mode A&lt;/strong&gt;. See &lt;a href=&quot;#context-length--pick-a-context-length-for-your-chatbot&quot;&gt;Pick a context length for your chatbot&lt;/a&gt;.&lt;/td&gt;&lt;/tr&gt;
       &lt;tr&gt;&lt;td&gt;Connection&lt;/td&gt;&lt;td&gt;Select &lt;strong&gt;Detect model&lt;/strong&gt;.&lt;/td&gt;&lt;/tr&gt;
     &lt;/table&gt;&lt;/div&gt;
     &lt;p&gt;Ask three quick questions to make sure it works. Then select &lt;strong&gt;Save chatbot file&lt;/strong&gt;: it downloads the version as its own file. Move it to your class folder and open it to confirm it starts straight in the chat window.&lt;/p&gt;
@@ -1498,7 +1523,7 @@
       &lt;li&gt;Text copied from PDFs or Word cleaned of page numbers, headers, and broken lines&lt;/li&gt;
     &lt;/ul&gt;
     &lt;h2 class=&quot;sec&quot; id=&quot;knowledge-base--size-budget&quot;&gt;Size budget&lt;/h2&gt;
-    &lt;p&gt;Select &lt;strong&gt;Measure exact size&lt;/strong&gt; in the Chatbot Shell. Aim for &lt;strong&gt;under 50%&lt;/strong&gt; of the context. Above 70%, you must trim.&lt;/p&gt;
+    &lt;p&gt;Select &lt;strong&gt;Measure exact size&lt;/strong&gt; in the Chatbot Shell. Aim for &lt;strong&gt;under 50%&lt;/strong&gt; of the context. Above 70%, you must trim, or raise the context length if your teacher allows it. &lt;strong&gt;What should I set?&lt;/strong&gt; in the Knowledge Base Builder suggests a context length that fits. See &lt;a href=&quot;#context-length--pick-a-context-length-for-your-chatbot&quot;&gt;Pick a context length for your chatbot&lt;/a&gt;.&lt;/p&gt;
     &lt;h2 class=&quot;sec&quot; id=&quot;knowledge-base--trimming&quot;&gt;Trimming&lt;/h2&gt;
     &lt;p&gt;Cut anything your users won’t ask about, turn long paragraphs into short facts, and remove repeated information.&lt;/p&gt;
     &lt;h2 class=&quot;sec&quot; id=&quot;knowledge-base--system-prompt-template&quot;&gt;System prompt template&lt;/h2&gt;
@@ -4590,6 +4615,32 @@ print(result)&lt;/code&gt;&lt;/pre&gt;&lt;button class=&quot;copy&quot; type=&qu
   .ctxrow label { margin: 0; font-size: 14px; font-weight: 500; }
   .ctxrow input { width: 7.5em; padding: 6px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); color: var(--ink); font-size: 15px; }
   .status .act { margin-left: 8px; padding: 2px 10px; font-size: 13px; }
+
+  /* What should I set? */
+  .fitgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+  .fitgrid .field { margin-bottom: 10px; }
+  .fitgrid input[type=number] { width: 100%; padding: 8px 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); color: var(--ink); font-size: 15px; }
+  .fit .why.small { margin: 2px 0 12px !important; }
+  .fit.flash { border-color: var(--brand-solid); box-shadow: 0 0 0 3px var(--brand-tint); transition: box-shadow 0.3s, border-color 0.3s; }
+  .fit-out { margin: 0 0 12px; }
+  .fit-out:empty { display: none; }
+  .fit-rec { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 10px; }
+  .fit-rec div { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+  .fit-rec .k { display: block; font-size: 13px; color: var(--muted); }
+  .fit-rec .v { display: block; font-family: var(--f-mono); font-size: 1.5rem; font-weight: 500; color: var(--brand); line-height: 1.3; }
+  .fit-rec .w { display: block; font-size: 13px; color: var(--muted); }
+  .fit-sum { width: 100%; border-collapse: collapse; font-size: 14px; margin: 0 0 10px; }
+  .fit-sum td { padding: 3px 0; border-bottom: 1px solid var(--line); }
+  .fit-sum td:last-child { text-align: right; font-family: var(--f-mono); font-size: 13px; white-space: nowrap; padding-left: 12px; }
+  .fit-sum tr.total td { font-weight: 600; border-bottom: 0; }
+  .fit-notes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .fit-notes li { display: grid; grid-template-columns: 1.4em minmax(0, 1fr); gap: 6px; font-size: 14.5px; }
+  .fit-notes .ic { font-weight: 700; text-align: center; }
+  .fit-notes .good .ic { color: var(--brand); }
+  .fit-notes .warn .ic { color: var(--accent); }
+  .fit-notes .bad .ic { color: var(--bad); }
+  .fit-notes .todo .ic { color: var(--muted); }
+  @media (max-width: 500px) { .fitgrid, .fit-rec { grid-template-columns: minmax(0, 1fr); } }
   .checklist .bad .ic { color: var(--bad); }
   .checklist .show { margin-left: 6px; padding: 1px 8px; font-size: 12.5px; vertical-align: 1px; }
   .busy { display: inline-block; width: 0.85em; height: 0.85em; border: 2px solid var(--line); border-top-color: var(--brand-solid); border-radius: 50%; animation: spin 0.8s linear infinite; vertical-align: -1px; margin-right: 6px; }
@@ -4663,7 +4714,7 @@ print(result)&lt;/code&gt;&lt;/pre&gt;&lt;button class=&quot;copy&quot; type=&qu
           &lt;li class=&quot;todo&quot;&gt;&lt;span class=&quot;ic&quot; aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;&lt;span&gt;Check an AI draft fact by fact against your original source.&lt;/span&gt;&lt;/li&gt;
           &lt;li class=&quot;todo&quot;&gt;&lt;span class=&quot;ic&quot; aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;&lt;span&gt;Make sure every heading names its topic.&lt;/span&gt;&lt;/li&gt;
           &lt;li class=&quot;todo&quot;&gt;&lt;span class=&quot;ic&quot; aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;&lt;span&gt;Remove anything private about a person, such as grades, phone numbers or home addresses.&lt;/span&gt;&lt;/li&gt;
-          &lt;li class=&quot;todo&quot;&gt;&lt;span class=&quot;ic&quot; aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;&lt;span&gt;Keep it under 50% of the context, then select &lt;strong&gt;Measure exact size&lt;/strong&gt; in the Chatbot Shell for the real number.&lt;/span&gt;&lt;/li&gt;
+          &lt;li class=&quot;todo&quot;&gt;&lt;span class=&quot;ic&quot; aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;&lt;span&gt;Keep it under 50% of the context. Use &lt;strong&gt;What should I set?&lt;/strong&gt; for the context length and answer length, then select &lt;strong&gt;Measure exact size&lt;/strong&gt; in the Chatbot Shell for the real number.&lt;/span&gt;&lt;/li&gt;
         &lt;/ul&gt;
       &lt;/div&gt;
     &lt;/div&gt;
@@ -4774,6 +4825,52 @@ print(result)&lt;/code&gt;&lt;/pre&gt;&lt;button class=&quot;copy&quot; type=&qu
               &lt;li class=&quot;standalone-only&quot;&gt;&lt;strong&gt;Chatbot Shell:&lt;/strong&gt; use Copy knowledge base, then paste it into the Shell’s Knowledge base box and select &lt;strong&gt;Measure exact size&lt;/strong&gt;.&lt;/li&gt;
               &lt;li&gt;&lt;strong&gt;LM Studio chat:&lt;/strong&gt; use Download .txt, then attach the file to your chat.&lt;/li&gt;
             &lt;/ul&gt;
+          &lt;/div&gt;
+        &lt;/details&gt;
+      &lt;/section&gt;
+
+      &lt;section class=&quot;card fit&quot; id=&quot;fitCard&quot;&gt;
+        &lt;h2&gt;What should I set?&lt;/h2&gt;
+        &lt;p class=&quot;why&quot;&gt;Works out the context length to load your model with, and the max response tokens for the Chatbot Shell, from the size of your knowledge base.&lt;/p&gt;
+        &lt;div class=&quot;fitgrid&quot;&gt;
+          &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;fitMode&quot;&gt;Chatbot Shell mode&lt;/label&gt;
+            &lt;select id=&quot;fitMode&quot;&gt;
+              &lt;option value=&quot;A&quot;&gt;Mode A&lt;/option&gt;
+              &lt;option value=&quot;B&quot;&gt;Mode B (search)&lt;/option&gt;
+            &lt;/select&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;fitAns&quot;&gt;How long should answers be?&lt;/label&gt;
+            &lt;select id=&quot;fitAns&quot;&gt;
+              &lt;option value=&quot;200&quot;&gt;Short, about 100 words&lt;/option&gt;
+              &lt;option value=&quot;400&quot; selected&gt;Medium, about 200 words&lt;/option&gt;
+              &lt;option value=&quot;800&quot;&gt;Long, about 400 words&lt;/option&gt;
+            &lt;/select&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;fitSys&quot;&gt;Instructions length (words)&lt;/label&gt;
+            &lt;input type=&quot;number&quot; id=&quot;fitSys&quot; min=&quot;0&quot; step=&quot;10&quot; value=&quot;150&quot;&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;fitTurns&quot;&gt;Back-and-forths in one conversation&lt;/label&gt;
+            &lt;input type=&quot;number&quot; id=&quot;fitTurns&quot; min=&quot;1&quot; max=&quot;30&quot; step=&quot;1&quot; value=&quot;4&quot;&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;p class=&quot;why small&quot;&gt;Instructions are your system prompt; most are 100 to 250 words. A back-and-forth is one question and its answer. The test plan’s follow-up tests need at least 2.&lt;/p&gt;
+        &lt;div class=&quot;fit-out&quot; id=&quot;fitOut&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;copybar&quot; id=&quot;fitBtns&quot;&gt;
+          &lt;button type=&quot;button&quot; id=&quot;fitUse&quot;&gt;Use this context length here&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;primary toolkit-only&quot; id=&quot;fitSend&quot;&gt;Send to Chatbot Shell&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;p class=&quot;status&quot; id=&quot;fitStatus&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+        &lt;details&gt;
+          &lt;summary&gt;Where do I set these?&lt;/summary&gt;
+          &lt;div class=&quot;callout&quot;&gt;
+            &lt;p&gt;&lt;strong&gt;Context length is set in LM Studio&lt;/strong&gt;, when the model loads:&lt;/p&gt;
+            &lt;ol class=&quot;steps&quot; style=&quot;margin:6px 0 10px&quot;&gt;
+              &lt;li&gt;Go to the page where your model is loaded (&lt;strong&gt;Model Server&lt;/strong&gt; for the Chatbot Shell).&lt;/li&gt;
+              &lt;li&gt;Click the gear icon to the left of the model name.&lt;/li&gt;
+              &lt;li&gt;Change &lt;strong&gt;Context Length&lt;/strong&gt;. The panel also shows the most your model supports; don’t go above it.&lt;/li&gt;
+              &lt;li&gt;Select &lt;strong&gt;Reload to apply changes&lt;/strong&gt;.&lt;/li&gt;
+            &lt;/ol&gt;
+            &lt;p&gt;&lt;strong&gt;Max response tokens is set in the Chatbot Shell&lt;/strong&gt;, in step 4, Settings. Type the context length there too, so its warnings match the model.&lt;/p&gt;
           &lt;/div&gt;
         &lt;/details&gt;
       &lt;/section&gt;
@@ -5459,6 +5556,7 @@ print(result)&lt;/code&gt;&lt;/pre&gt;&lt;button class=&quot;copy&quot; type=&qu
       ul.appendChild(li);
     });
     try { localStorage.setItem(STORE, JSON.stringify({ text: kb.value, ctx: $(&quot;ctx&quot;).value })); } catch (e) {}
+    renderFit();
   }
   var renderTimer = null;
   function changed() { clearTimeout(renderTimer); renderTimer = setTimeout(render, 150); }
@@ -5651,16 +5749,151 @@ print(result)&lt;/code&gt;&lt;/pre&gt;&lt;button class=&quot;copy&quot; type=&qu
     aiSay(&quot;aiAddStatus&quot;, &quot;Added as \u201c&quot; + name + &quot;\u201d in step 1. Now check every fact against your source.&quot;);
   });
 
+  /* ---------- What should I set? ----------
+     Context needed = instructions + knowledge base (Mode A) + the conversation + room for the answer, plus 20% spare
+     because these are estimates. Mode A also keeps the knowledge base under 50% of the context, like the check above.
+     The Chatbot Shell&#x27;s budget uses the same numbers. */
+  var FIT_KEY = &quot;kb-builder-fit&quot;;
+  var MODE_B_RULES_TOKENS = 210;   /* the search rules the shell adds to the instructions, plus the tool definition */
+  var MODE_B_SEARCH = 1200;        /* up to 3 sections of 1,500 characters come back from each search */
+  var CTX_SIZES = [4096, 8192, 12288, 16384, 24576, 32768, 49152, 65536, 98304, 131072];
+  function roundCtx(n) {
+    for (var i = 0; i &lt; CTX_SIZES.length; i++) if (n &lt;= CTX_SIZES[i]) return CTX_SIZES[i];
+    return Math.ceil(n / 16384) * 16384;
+  }
+  function fitInputs() {
+    var turns = parseInt($(&quot;fitTurns&quot;).value, 10), sysW = parseInt($(&quot;fitSys&quot;).value, 10);
+    return {
+      mode: $(&quot;fitMode&quot;).value === &quot;B&quot; ? &quot;B&quot; : &quot;A&quot;,
+      ans: parseInt($(&quot;fitAns&quot;).value, 10) || 400,
+      sysWords: isNaN(sysW) || sysW &lt; 0 ? 150 : sysW,
+      turns: isNaN(turns) || turns &lt; 1 ? 1 : Math.min(turns, 30)
+    };
+  }
+  var lastFit = null;
+  function computeFit() {
+    var f = fitInputs();
+    var kbT = f.mode === &quot;A&quot; ? Math.ceil(kb.value.length / 4) + 20 : 0;
+    var sysT = Math.ceil(f.sysWords * 4 / 3) + (f.mode === &quot;B&quot; ? MODE_B_RULES_TOKENS : 0);
+    var perTurn = 50 + Math.round(f.ans * 0.6) + (f.mode === &quot;B&quot; ? MODE_B_SEARCH : 0);
+    var convT = f.turns * perTurn;
+    var raw = sysT + kbT + convT + f.ans;
+    var spare = Math.ceil(raw * 0.2);
+    var need = raw + spare;
+    if (f.mode === &quot;A&quot;) need = Math.max(need, kbT * 2);
+    return { f: f, kbT: kbT, sysT: sysT, perTurn: perTurn, convT: convT, spare: spare, raw: raw, need: need, ctx: roundCtx(need), maxTokens: f.ans };
+  }
+  function renderFit() {
+    var out = $(&quot;fitOut&quot;);
+    out.innerHTML = &quot;&quot;;
+    if (!kb.value.trim()) {
+      lastFit = null;
+      var p = document.createElement(&quot;p&quot;); p.className = &quot;muted&quot;; p.style.margin = &quot;0&quot;;
+      p.textContent = &quot;Add your knowledge base to see what to set.&quot;;
+      out.appendChild(p);
+      $(&quot;fitBtns&quot;).hidden = true;
+      return;
+    }
+    $(&quot;fitBtns&quot;).hidden = false;
+    var r = computeFit(), f = r.f;
+    lastFit = r;
+    var cur = parseInt($(&quot;ctx&quot;).value, 10) || 4096;
+
+    var rec = document.createElement(&quot;div&quot;); rec.className = &quot;fit-rec&quot;;
+    [[&quot;Context length&quot;, fmt(r.ctx), &quot;Set in LM Studio&quot;], [&quot;Max response tokens&quot;, fmt(r.maxTokens), &quot;Set in the Chatbot Shell&quot;]].forEach(function (x) {
+      var d = document.createElement(&quot;div&quot;);
+      [[&quot;k&quot;, x[0]], [&quot;v&quot;, x[1]], [&quot;w&quot;, x[2]]].forEach(function (y) { var s = document.createElement(&quot;span&quot;); s.className = y[0]; s.textContent = y[1]; d.appendChild(s); });
+      rec.appendChild(d);
+    });
+    out.appendChild(rec);
+
+    var t = document.createElement(&quot;table&quot;); t.className = &quot;fit-sum&quot;;
+    var rows = [];
+    if (f.mode === &quot;A&quot;) rows.push([&quot;Knowledge base&quot;, r.kbT]);
+    rows.push([&quot;Instructions&quot; + (f.mode === &quot;B&quot; ? &quot; and search rules&quot; : &quot;&quot;), r.sysT]);
+    rows.push([f.turns + &quot; &quot; + plural(f.turns, &quot;back-and-forth&quot;, &quot;back-and-forths&quot;) + (f.mode === &quot;B&quot; ? &quot;, with search results&quot; : &quot;&quot;), r.convT]);
+    rows.push([&quot;Room for the next answer&quot;, f.ans]);
+    rows.push([&quot;20% spare, because these are estimates&quot;, r.spare]);
+    rows.push([&quot;Total needed&quot;, r.raw + r.spare]);
+    rows.forEach(function (x, i) {
+      var tr = document.createElement(&quot;tr&quot;); if (i === rows.length - 1) tr.className = &quot;total&quot;;
+      var a = document.createElement(&quot;td&quot;); a.textContent = x[0];
+      var b = document.createElement(&quot;td&quot;); b.textContent = &quot;about &quot; + fmt(x[1]);
+      tr.appendChild(a); tr.appendChild(b); t.appendChild(tr);
+    });
+    out.appendChild(t);
+
+    var notes = [];
+    function note(state, msg) { notes.push([state, msg]); }
+    if (f.mode === &quot;A&quot; &amp;&amp; r.need &gt; r.raw + r.spare) note(&quot;todo&quot;, &quot;Rounded up so the knowledge base stays under 50% of the context, the same goal as the check below.&quot;);
+    if (r.ctx &gt; 32768) note(&quot;bad&quot;, &quot;That’s too big for most computers. Trim the knowledge base&quot; + (f.mode === &quot;A&quot; ? &quot;, or try Mode B&quot; : &quot;&quot;) + &quot;.&quot;);
+    else if (r.ctx &gt; 8192) note(&quot;warn&quot;, &quot;A bigger context uses more RAM&quot; + (f.mode === &quot;A&quot; ? &quot; and slows the first answer, because the model reads the whole knowledge base with every message&quot; : &quot;&quot;) + &quot;. If the model won’t load or gets very slow, trim the knowledge base&quot; + (f.mode === &quot;A&quot; ? &quot; or try Mode B&quot; : &quot;&quot;) + &quot;. Check with your teacher before going this high.&quot;);
+    if (f.mode === &quot;A&quot; &amp;&amp; r.kbT &gt; 6000 &amp;&amp; r.ctx &lt;= 32768) note(&quot;todo&quot;, &quot;Your knowledge base is large. Mode B only sends the sections that match each question, so it needs less room, but small models make more mistakes with it.&quot;);
+    if (cur &lt; r.ctx) note(&quot;warn&quot;, &quot;The context length next to your knowledge base is &quot; + fmt(cur) + &quot;, which is less than this. Select Use this context length here to update the check.&quot;);
+    else if (cur &gt; r.ctx) note(&quot;good&quot;, &quot;Your current setting of &quot; + fmt(cur) + &quot; is already enough. You can keep it, or go down to &quot; + fmt(r.ctx) + &quot; to save RAM.&quot;);
+    else note(&quot;good&quot;, &quot;Matches the context length next to your knowledge base.&quot;);
+    note(&quot;todo&quot;, &quot;Don’t go above the most your model supports. LM Studio shows it under Context Length, for example “Model supports up to 32768 tokens.”&quot;);
+    var ul = document.createElement(&quot;ul&quot;); ul.className = &quot;fit-notes&quot;;
+    notes.forEach(function (n) {
+      var li = document.createElement(&quot;li&quot;); li.className = n[0];
+      var ic = document.createElement(&quot;span&quot;); ic.className = &quot;ic&quot;; ic.setAttribute(&quot;aria-hidden&quot;, &quot;true&quot;);
+      ic.textContent = n[0] === &quot;good&quot; ? &quot;✓&quot; : n[0] === &quot;warn&quot; ? &quot;!&quot; : n[0] === &quot;bad&quot; ? &quot;✕&quot; : &quot;→&quot;;
+      var tx = document.createElement(&quot;span&quot;); tx.textContent = n[1];
+      li.appendChild(ic); li.appendChild(tx); ul.appendChild(li);
+    });
+    out.appendChild(ul);
+  }
+  function fitState() { return { mode: $(&quot;fitMode&quot;).value, ans: $(&quot;fitAns&quot;).value, sys: $(&quot;fitSys&quot;).value, turns: $(&quot;fitTurns&quot;).value }; }
+  function setFitState(s) {
+    if (!s || typeof s !== &quot;object&quot;) return;
+    if (s.mode === &quot;A&quot; || s.mode === &quot;B&quot;) $(&quot;fitMode&quot;).value = s.mode;
+    if ([&quot;200&quot;, &quot;400&quot;, &quot;800&quot;].indexOf(String(s.ans)) &gt;= 0) $(&quot;fitAns&quot;).value = String(s.ans);
+    if (s.sys != null &amp;&amp; s.sys !== &quot;&quot;) $(&quot;fitSys&quot;).value = s.sys;
+    if (s.turns != null &amp;&amp; s.turns !== &quot;&quot;) $(&quot;fitTurns&quot;).value = s.turns;
+  }
+  function fitChanged() {
+    renderFit();
+    try { localStorage.setItem(FIT_KEY, JSON.stringify(fitState())); } catch (e) {}
+  }
+  function fitSay(msg, bad) {
+    var el = $(&quot;fitStatus&quot;);
+    el.textContent = msg; el.className = &quot;status&quot; + (bad ? &quot; bad&quot; : &quot;&quot;);
+    clearTimeout(fitSay.t);
+    fitSay.t = setTimeout(function () { el.textContent = &quot;&quot;; }, 8000);
+  }
+  try { setFitState(JSON.parse(localStorage.getItem(FIT_KEY) || &quot;null&quot;)); } catch (e) {}
+  [&quot;fitMode&quot;, &quot;fitAns&quot;, &quot;fitSys&quot;, &quot;fitTurns&quot;].forEach(function (id) { $(id).addEventListener(&quot;input&quot;, fitChanged); $(id).addEventListener(&quot;change&quot;, fitChanged); });
+  $(&quot;fitUse&quot;).addEventListener(&quot;click&quot;, function () {
+    if (!lastFit) return;
+    $(&quot;ctx&quot;).value = lastFit.ctx;
+    render(); updateAiPrompt();
+    fitSay(&quot;Context length here is now &quot; + fmt(lastFit.ctx) + &quot;. Set the same number in LM Studio.&quot;);
+  });
+  $(&quot;fitSend&quot;).addEventListener(&quot;click&quot;, function () {
+    if (!lastFit) { fitSay(&quot;Add your knowledge base first.&quot;, true); return; }
+    if (window.parent === window) { fitSay(&quot;Sending works inside the LM Studio Lab site. Type the numbers into the Chatbot Shell instead.&quot;, true); return; }
+    window.parent.postMessage({ lmToolkit: &quot;send-settings&quot;, maxTokens: lastFit.maxTokens, contextLength: lastFit.ctx }, &quot;*&quot;);
+  });
+
   /* LM Studio Lab site: &quot;My work&quot; saves and reopens everything at once */
   window.addEventListener(&quot;message&quot;, function (e) {
     if (e.source !== window.parent || window.parent === window) return;
     var d = e.data;
     if (!d) return;
-    if (d.lmToolkit === &quot;get-state&quot;) window.parent.postMessage({ lmToolkit: &quot;state&quot;, id: d.id, data: { text: kb.value, ctx: $(&quot;ctx&quot;).value, ai: { job: $(&quot;aiJob&quot;).value, users: $(&quot;aiUsers&quot;).value, source: $(&quot;aiSource&quot;).value } } }, &quot;*&quot;);
+    if (d.lmToolkit === &quot;get-state&quot;) window.parent.postMessage({ lmToolkit: &quot;state&quot;, id: d.id, data: { text: kb.value, ctx: $(&quot;ctx&quot;).value, ai: { job: $(&quot;aiJob&quot;).value, users: $(&quot;aiUsers&quot;).value, source: $(&quot;aiSource&quot;).value }, fit: fitState() } }, &quot;*&quot;);
+    if (d.lmToolkit === &quot;show-fit&quot;) {
+      var card = $(&quot;fitCard&quot;);
+      card.scrollIntoView({ block: &quot;start&quot;, behavior: &quot;smooth&quot; });
+      card.classList.add(&quot;flash&quot;);
+      setTimeout(function () { card.classList.remove(&quot;flash&quot;); }, 2500);
+      $(&quot;fitMode&quot;).focus({ preventScroll: true });
+    }
     if (d.lmToolkit === &quot;set-state&quot; &amp;&amp; d.data &amp;&amp; typeof d.data.text === &quot;string&quot;) {
       kb.value = d.data.text;
       if (d.data.ctx) $(&quot;ctx&quot;).value = d.data.ctx;
       if (d.data.ai) { $(&quot;aiJob&quot;).value = d.data.ai.job || &quot;&quot;; $(&quot;aiUsers&quot;).value = d.data.ai.users || &quot;&quot;; if (d.data.ai.source) $(&quot;aiSource&quot;).value = d.data.ai.source; }
+      if (d.data.fit) setFitState(d.data.fit);
+      lastFit = null;
       edited = !!d.data.text.trim();
       updateAiPrompt(); render();
     }
@@ -5845,6 +6078,39 @@ print(result)&lt;/code&gt;&lt;/pre&gt;&lt;button class=&quot;copy&quot; type=&qu
 
   /* Inside the LM Studio Lab Toolkit */
   .in-toolkit .appbar, .in-toolkit .theme-btn { display: none !important; }
+  :root:not(.in-toolkit) .toolkit-only, .in-toolkit .standalone-only { display: none !important; }
+  .builder input.just-filled { border-color: var(--brand-solid); box-shadow: 0 0 0 3px var(--brand-tint); transition: box-shadow 0.3s, border-color 0.3s; }
+
+  /* Where each setting lives, and the context budget */
+  .where { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 8px 0 14px; }
+  .where-item { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); font-size: 14.5px; line-height: 1.55; }
+  .where-item p { margin: 0 0 6px; }
+  .where-item ul, .where-item ol { margin: 0; padding-left: 1.3em; }
+  .where-item li { margin: 3px 0; }
+  .where-item li::marker { color: var(--muted); }
+  .where-h { font-weight: 600; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+  .where-tag { font-size: 11.5px; font-weight: 500; line-height: 1; padding: 5px 7px; border-radius: 6px; background: var(--brand-tint); color: var(--brand); }
+  .where-tag.lm { background: var(--accent-tint); color: var(--accent); }
+  .budget { margin: 0 0 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); font-size: 14.5px; }
+  .budget:empty { display: none; }
+  .budget-title { margin: 0 0 8px; font-weight: 600; }
+  .bar { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--sunken); }
+  .bar span { display: block; height: 100%; min-width: 0; }
+  .b-sys { background: var(--brand); opacity: 0.55; }
+  .b-kb { background: var(--brand-solid); }
+  .b-ans { background: var(--accent-line); }
+  .bar .b-over { background: var(--bad); }
+  .b-spare { background: repeating-linear-gradient(135deg, var(--muted) 0 1.5px, transparent 1.5px 5px); opacity: 0.6; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
+  .legend li { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .legend .k-free { background: var(--sunken); border: 1px solid var(--line); }
+  .budget-msg { margin: 8px 0 0; }
+  .budget-msg.warn { color: var(--accent); }
+  .budget-msg.bad { color: var(--bad); }
+  button.linkish { padding: 0; border: 0; background: none; color: var(--brand); font-size: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+  button.linkish:hover:not(:disabled) { background: none; }
+  @media (max-width: 700px) { .where { grid-template-columns: minmax(0, 1fr); } }
   .builder textarea.just-filled { border-color: var(--brand-solid); box-shadow: 0 0 0 3px var(--brand-tint); transition: box-shadow 0.3s, border-color 0.3s; }
 
   @media (max-width: 700px) {
@@ -5950,7 +6216,29 @@ print(result)&lt;/code&gt;&lt;/pre&gt;&lt;button class=&quot;copy&quot; type=&qu
         &lt;input type=&quot;number&quot; id=&quot;ctx&quot; min=&quot;1024&quot; step=&quot;512&quot; value=&quot;4096&quot;&gt;
       &lt;/div&gt;
     &lt;/div&gt;
-    &lt;p class=&quot;help&quot;&gt;Set the context length to match what you chose when loading the model in LM Studio. The shell uses it to warn you when a conversation is getting too long.&lt;/p&gt;
+    &lt;div class=&quot;where&quot;&gt;
+      &lt;div class=&quot;where-item&quot;&gt;
+        &lt;p class=&quot;where-h&quot;&gt;&lt;span class=&quot;where-tag&quot;&gt;Set here&lt;/span&gt;Max response tokens&lt;/p&gt;
+        &lt;p&gt;The longest answer the chatbot can write. One token is about three-quarters of a word, so 400 tokens is about 300 words.&lt;/p&gt;
+        &lt;ul&gt;
+          &lt;li&gt;Answers stop mid-sentence, or the chat says “hit the response length limit”: raise it.&lt;/li&gt;
+          &lt;li&gt;Keep it under a quarter of the context length. Every token you allow for the answer is a token the knowledge base and conversation can’t use.&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;where-item&quot;&gt;
+        &lt;p class=&quot;where-h&quot;&gt;&lt;span class=&quot;where-tag lm&quot;&gt;Set in LM Studio&lt;/span&gt;Context length&lt;/p&gt;
+        &lt;p&gt;How much the model can hold at once: your instructions, the knowledge base, the conversation so far and the answer it’s writing. Changing the number here doesn’t change the model. It only lets the shell warn you before the model runs out of room.&lt;/p&gt;
+        &lt;ol&gt;
+          &lt;li&gt;In LM Studio, go to the page where your model is loaded (&lt;strong&gt;Model Server&lt;/strong&gt; for the shell).&lt;/li&gt;
+          &lt;li&gt;Click the gear icon to the left of the model name.&lt;/li&gt;
+          &lt;li&gt;Change &lt;strong&gt;Context Length&lt;/strong&gt;, then select &lt;strong&gt;Reload to apply changes&lt;/strong&gt;.&lt;/li&gt;
+          &lt;li&gt;Type the same number in the box above.&lt;/li&gt;
+        &lt;/ol&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;budget&quot; id=&quot;budget&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+    &lt;p class=&quot;help toolkit-only&quot;&gt;Not sure what to choose? &lt;button type=&quot;button&quot; class=&quot;linkish&quot; id=&quot;fitLink&quot;&gt;Use the calculator in the Knowledge Base tab&lt;/button&gt;. It works out both numbers from your knowledge base and can send them here.&lt;/p&gt;
+    &lt;p class=&quot;help standalone-only&quot;&gt;Not sure what to choose? The Knowledge Base Builder has a calculator that works out both numbers from your knowledge base.&lt;/p&gt;
     &lt;div class=&quot;field modes&quot;&gt;
       &lt;span class=&quot;label&quot;&gt;Mode&lt;/span&gt;
       &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;mode&quot; value=&quot;A&quot; checked&gt; &lt;span class=&quot;t&quot;&gt;Mode A: knowledge base in every message&lt;/span&gt;&lt;span class=&quot;d&quot;&gt;The model reads the whole knowledge base each time. Most reliable. The knowledge base must fit in the context.&lt;/span&gt;&lt;/label&gt;
@@ -6094,7 +6382,7 @@ print(result)&lt;/code&gt;&lt;/pre&gt;&lt;button class=&quot;copy&quot; type=&qu
     var est = estimateTokens(kb) + estimateTokens($(&quot;sys&quot;).value);
     var pct = Math.round(est / ctx * 100);
     var el = $(&quot;kbStats&quot;);
-    if (!words) { el.textContent = &quot;Empty.&quot;; el.className = &quot;stat&quot;; return; }
+    if (!words) { el.textContent = &quot;Empty.&quot;; el.className = &quot;stat&quot;; updateBudget(); return; }
     var mode = document.querySelector(&#x27;input[name=&quot;mode&quot;]:checked&#x27;).value;
     var msg = fmt(words) + &quot; words. About &quot; + fmt(est) + &quot; tokens with the system prompt, roughly &quot; + pct + &quot;% of a &quot; + fmt(ctx) + &quot;-token context.&quot;;
     if (mode === &quot;A&quot; &amp;&amp; pct &gt; 70) {
@@ -6107,6 +6395,75 @@ print(result)&lt;/code&gt;&lt;/pre&gt;&lt;button class=&quot;copy&quot; type=&qu
       el.className = &quot;stat&quot;;
     }
     el.textContent = msg;
+    updateBudget();
+  }
+
+  /* How the context gets used: instructions + knowledge base + the answer being written, and what&#x27;s left for the conversation.
+     Uses the same 4-characters-per-token estimate as the Knowledge Base Builder&#x27;s calculator. */
+  var MODE_B_SEARCH = 1200;   /* up to 3 sections of 1,500 characters come back from each search */
+  function budgetFor(c) {
+    var sys = estimateTokens(c.systemPrompt) + (c.mode === &quot;B&quot; ? estimateTokens(MODE_B_RULES) + 150 : 0);
+    var kb = c.mode === &quot;B&quot; ? 0 : estimateTokens(c.knowledge) + 20;
+    var ans = Math.max(0, c.maxTokens || 0);
+    var ctx = Math.max(1, c.contextLength || 4096);
+    var usable = Math.floor(ctx / 1.2);   /* keep 20% spare, because these are estimates */
+    var free = usable - sys - kb - ans;
+    var perTurn = 50 + Math.round(ans * 0.6) + (c.mode === &quot;B&quot; ? MODE_B_SEARCH : 0);
+    return { sys: sys, kb: kb, ans: ans, ctx: ctx, usable: usable, free: free, perTurn: perTurn, turns: free &gt; 0 ? Math.floor(free / perTurn) : 0 };
+  }
+  function updateBudget() {
+    var el = $(&quot;budget&quot;);
+    var c = readBuilder();
+    if (!c.systemPrompt &amp;&amp; !c.knowledge.trim()) { el.innerHTML = &quot;&quot;; return; }
+    var b = budgetFor(c);
+    el.innerHTML = &quot;&quot;;
+    var title = document.createElement(&quot;p&quot;); title.className = &quot;budget-title&quot;;
+    title.textContent = &quot;How your &quot; + fmt(b.ctx) + &quot;-token context gets used&quot; + (c.mode === &quot;B&quot; ? &quot; (Mode B)&quot; : &quot;&quot;);
+    el.appendChild(title);
+    var bar = document.createElement(&quot;div&quot;); bar.className = &quot;bar&quot;; bar.setAttribute(&quot;aria-hidden&quot;, &quot;true&quot;);
+    var total = Math.max(b.ctx, b.sys + b.kb + b.ans + (b.ctx - b.usable));
+    [[&quot;b-sys&quot;, b.sys], [&quot;b-kb&quot;, b.kb], [&quot;b-ans&quot;, b.ans]].forEach(function (p) {
+      if (!p[1]) return;
+      var s = document.createElement(&quot;span&quot;); s.className = p[0]; s.style.width = (p[1] / total * 100) + &quot;%&quot;; bar.appendChild(s);
+    });
+    if (b.free &gt; 0) { var fr = document.createElement(&quot;span&quot;); fr.style.width = (b.free / total * 100) + &quot;%&quot;; bar.appendChild(fr); }
+    var sp = document.createElement(&quot;span&quot;); sp.className = &quot;b-spare&quot;; sp.style.width = ((b.ctx - b.usable) / total * 100) + &quot;%&quot;; bar.appendChild(sp);
+    if (b.free &lt; 0) { var o = document.createElement(&quot;span&quot;); o.className = &quot;b-over&quot;; o.style.width = (-b.free / total * 100) + &quot;%&quot;; bar.appendChild(o); }
+    el.appendChild(bar);
+    var lg = document.createElement(&quot;ul&quot;); lg.className = &quot;legend&quot;;
+    var rows = [[&quot;b-sys&quot;, &quot;Instructions&quot;, b.sys]];
+    if (c.mode !== &quot;B&quot;) rows.push([&quot;b-kb&quot;, &quot;Knowledge base&quot;, b.kb]);
+    rows.push([&quot;b-ans&quot;, &quot;Room for the answer&quot;, b.ans]);
+    rows.push([&quot;k-free&quot;, &quot;Left for the conversation&quot;, Math.max(0, b.free)]);
+    rows.push([&quot;b-spare&quot;, &quot;20% spare&quot;, b.ctx - b.usable]);
+    rows.forEach(function (r) {
+      var li = document.createElement(&quot;li&quot;), i = document.createElement(&quot;i&quot;); i.className = r[0];
+      li.appendChild(i); li.appendChild(document.createTextNode(r[1] + &quot;: about &quot; + fmt(r[2])));
+      lg.appendChild(li);
+    });
+    el.appendChild(lg);
+    var msg = document.createElement(&quot;p&quot;), cls = &quot;&quot;, text;
+    var need = Math.ceil((b.sys + b.kb + b.ans + 2 * b.perTurn) * 1.2);
+    if (b.free &lt;= 0) {
+      cls = &quot;bad&quot;;
+      text = &quot;Doesn’t fit. Before anyone types, this needs about &quot; + fmt(b.sys + b.kb + b.ans) + &quot; tokens, plus 20% spare. Raise Context Length in LM Studio to at least &quot; + fmt(roundCtx(need)) + &quot; and type it above, or trim the knowledge base.&quot;;
+    } else if (b.turns &lt; 2) {
+      cls = &quot;bad&quot;;
+      text = &quot;Room for &quot; + (b.turns === 1 ? &quot;only 1 back-and-forth&quot; : &quot;less than 1 back-and-forth&quot;) + &quot; before the context is full. Follow-up tests need at least 2. Raise Context Length in LM Studio to &quot; + fmt(roundCtx(need)) + &quot;, or trim the knowledge base.&quot;;
+    } else {
+      text = &quot;Room for about &quot; + b.turns + &quot; back-and-forths before the context is full&quot; + (c.mode === &quot;B&quot; ? &quot;, counting about &quot; + fmt(MODE_B_SEARCH) + &quot; tokens of search results per question.&quot; : &quot;.&quot;);
+      if (b.turns &lt; 4) { cls = &quot;warn&quot;; text += &quot; That’s tight. Start a new conversation before every test.&quot;; }
+    }
+    if (b.ans &gt; b.ctx * 0.25) { cls = cls || &quot;warn&quot;; text += &quot; Max response tokens is more than a quarter of the context. Lower it unless you need long answers.&quot;; }
+    else if (b.ans &lt; 150) { cls = cls || &quot;warn&quot;; text += &quot; Max response tokens is low, so answers may get cut off.&quot;; }
+    msg.className = &quot;budget-msg&quot; + (cls ? &quot; &quot; + cls : &quot;&quot;);
+    msg.textContent = text + &quot; These are estimates. Measure exact size gives the real knowledge base size.&quot;;
+    el.appendChild(msg);
+  }
+  function roundCtx(n) {
+    var sizes = [4096, 8192, 12288, 16384, 24576, 32768, 49152, 65536, 98304, 131072];
+    for (var i = 0; i &lt; sizes.length; i++) if (n &lt;= sizes[i]) return sizes[i];
+    return Math.ceil(n / 16384) * 16384;
   }
 
   function loadFiles(files) {
@@ -6183,7 +6540,7 @@ print(result)&lt;/code&gt;&lt;/pre&gt;&lt;button class=&quot;copy&quot; type=&qu
       var pct = Math.round(used / c.contextLength * 100);
       out.className = &quot;stat &quot; + (pct &gt; 70 ? &quot;bad&quot; : pct &gt; 50 ? &quot;warn&quot; : &quot;good&quot;);
       out.textContent = &quot;Exact size: &quot; + fmt(used) + &quot; tokens, &quot; + pct + &quot;% of your &quot; + fmt(c.contextLength) + &quot;-token context.&quot; +
-        (pct &gt; 70 ? &quot; Too big for Mode A.&quot; : pct &gt; 50 ? &quot; Leave room for conversation.&quot; : &quot; Good fit for Mode A.&quot;);
+        (pct &gt; 70 ? &quot; Too big for Mode A. Trim it, or raise Context Length (see Settings).&quot; : pct &gt; 50 ? &quot; Leave room for conversation.&quot; : &quot; Good fit for Mode A.&quot;);
     } catch (e) {
       out.className = &quot;stat bad&quot;;
       out.textContent = &quot;Couldn\u2019t measure: &quot; + (e &amp;&amp; e.message ? e.message : e);
@@ -6454,17 +6811,17 @@ print(result)&lt;/code&gt;&lt;/pre&gt;&lt;button class=&quot;copy&quot; type=&qu
       if (used != null) {
         var pct = Math.round(used / cfg.contextLength * 100);
         line += &quot; Context used: &quot; + fmt(used) + &quot; of &quot; + fmt(cfg.contextLength) + &quot; tokens (&quot; + pct + &quot;%).&quot;;
-        if (pct &gt;= 85) { warn = true; line += &quot; Almost full: start a new conversation soon.&quot;; }
+        if (pct &gt;= 85) { warn = true; line += &quot; Almost full: start a new conversation soon. If this happens after only a few messages, raise Context Length in LM Studio and in Settings, or trim the knowledge base.&quot;; }
       }
       var fin = data &amp;&amp; data.choices &amp;&amp; data.choices[0] ? data.choices[0].finish_reason : null;
-      if (fin === &quot;length&quot;) { warn = true; line += &quot; The answer hit the response length limit.&quot;; }
+      if (fin === &quot;length&quot;) { warn = true; line += &quot; The answer hit the response length limit (&quot; + fmt(cfg.maxTokens) + &quot; tokens). To allow longer answers, raise Max response tokens in Settings.&quot;; }
       if (cfg.mode === &quot;B&quot; &amp;&amp; /&lt;tool_call&gt;/.test(answer)) { warn = true; line += &quot; This looks like a malformed tool call.&quot;; }
       addMeta(line, warn);
     } catch (e) {
       typing.remove();
       if (e &amp;&amp; e.status) {
         addError(&quot;The server returned an error (&quot; + e.status + &quot;): &quot; + e.message, [
-          &quot;If the message mentions the context or length, the conversation or knowledge base is too long. Start a new conversation, or trim the knowledge base.&quot;,
+          &quot;If the message mentions the context or length, the conversation or knowledge base is too long. Start a new conversation. If it keeps happening, raise Context Length in LM Studio (gear icon next to the model, then Reload to apply changes) and type the same number in Settings, or trim the knowledge base.&quot;,
           &quot;If it mentions the model, make sure a model is loaded in LM Studio.&quot;
         ]);
       } else {
@@ -6499,7 +6856,10 @@ print(result)&lt;/code&gt;&lt;/pre&gt;&lt;button class=&quot;copy&quot; type=&qu
   }
 
   /* ---------- Wiring ---------- */
-  [&quot;kb&quot;, &quot;sys&quot;, &quot;ctx&quot;].forEach(function (id) { $(id).addEventListener(&quot;input&quot;, updateKbStats); });
+  [&quot;kb&quot;, &quot;sys&quot;, &quot;ctx&quot;, &quot;maxtok&quot;].forEach(function (id) { $(id).addEventListener(&quot;input&quot;, updateKbStats); });
+  $(&quot;fitLink&quot;).addEventListener(&quot;click&quot;, function () {
+    if (window.parent !== window) window.parent.postMessage({ lmToolkit: &quot;open-fit&quot; }, &quot;*&quot;);
+  });
   document.querySelectorAll(&#x27;input[name=&quot;mode&quot;]&#x27;).forEach(function (r) { r.addEventListener(&quot;change&quot;, updateKbStats); });
   $(&quot;kbfile&quot;).addEventListener(&quot;change&quot;, function (e) { loadFiles(e.target.files); e.target.value = &quot;&quot;; });
   $(&quot;detectBtn&quot;).addEventListener(&quot;click&quot;, detect);
@@ -6529,6 +6889,23 @@ print(result)&lt;/code&gt;&lt;/pre&gt;&lt;button class=&quot;copy&quot; type=&qu
     /* &quot;My work&quot; and the Test Runner read the chatbot as it is right now, saved or not */
     if (d.lmToolkit === &quot;get-state&quot;) { window.parent.postMessage({ lmToolkit: &quot;state&quot;, id: d.id, data: readBuilder() }, &quot;*&quot;); return; }
     if (d.lmToolkit === &quot;set-state&quot; &amp;&amp; d.data &amp;&amp; typeof d.data === &quot;object&quot;) { openBuilder(defaults(d.data)); return; }
+    /* the Knowledge Base Builder&#x27;s calculator sends max response tokens and context length */
+    if (d.lmToolkit === &quot;set-settings&quot;) {
+      if ($(&quot;builder&quot;).hidden) openBuilder(cfg);
+      var prevSettings = { maxTokens: parseInt($(&quot;maxtok&quot;).value, 10) || 0, contextLength: parseInt($(&quot;ctx&quot;).value, 10) || 0 };
+      var mt = parseInt(d.maxTokens, 10), cl = parseInt(d.contextLength, 10);
+      if (mt &gt; 0) $(&quot;maxtok&quot;).value = mt;
+      if (cl &gt; 0) $(&quot;ctx&quot;).value = cl;
+      $(&quot;measureOut&quot;).textContent = &quot;&quot;; $(&quot;measureOut&quot;).className = &quot;stat&quot;;
+      updateKbStats();
+      [&quot;maxtok&quot;, &quot;ctx&quot;].forEach(function (id) {
+        var f = $(id); f.classList.add(&quot;just-filled&quot;);
+        setTimeout(function () { f.classList.remove(&quot;just-filled&quot;); }, 2500);
+      });
+      if (!d.undo) $(&quot;s4&quot;).scrollIntoView({ block: &quot;start&quot; });
+      window.parent.postMessage({ lmToolkit: &quot;set-settings-done&quot;, previous: prevSettings, contextLength: parseInt($(&quot;ctx&quot;).value, 10), undo: !!d.undo }, &quot;*&quot;);
+      return;
+    }
     if (!TOOLKIT_FIELDS[d.lmToolkit] || typeof d.text !== &quot;string&quot;) return;
     if ($(&quot;builder&quot;).hidden) openBuilder(cfg);
     var field = $(TOOLKIT_FIELDS[d.lmToolkit]);
@@ -7586,7 +7963,7 @@ print(result)&lt;/code&gt;&lt;/pre&gt;&lt;button class=&quot;copy&quot; type=&qu
     },
     kb: {
       name: "Knowledge Base Builder", tags: ["A3", "Capstone"],
-      before: ["No server needed. Your files stay on this computer.", "Use only sources your teacher approved.", "Aim for under 50% of your model’s context length."],
+      before: ["No server needed. Your files stay on this computer.", "Use only sources your teacher approved.", "Aim for under 50% of your model’s context length.", "Use What should I set? to choose the context length and max response tokens."],
       pages: [["knowledge-base", "Build a clean knowledge base"], ["full-text-or-rag", "Full text or retrieval (RAG)"], ["grounding", "Keep answers grounded"], ["context-length", "Context length and tokens"], ["test-plan", "Test plan and failure causes"]],
       fixes: [["A PDF says “No text found”", "It’s a scanned picture. Get a text version, or type the facts in.", ""],
               ["Too big for Mode A", "Cut what your users won’t ask about, then measure again in the Chatbot Shell.", "knowledge-base"],
@@ -7595,10 +7972,11 @@ print(result)&lt;/code&gt;&lt;/pre&gt;&lt;button class=&quot;copy&quot; type=&qu
     },
     shell: {
       name: "Chatbot Shell", tags: ["Capstone"],
-      before: ["In LM Studio, your approved model is loaded and the server says Running.", "Enable CORS is on.", "Set the context length to match what you chose when loading the model."],
+      before: ["In LM Studio, your approved model is loaded and the server says Running.", "Enable CORS is on.", "Context length here matches Context Length in LM Studio’s load settings (gear icon next to the model).", "Not sure what to set? Use What should I set? in the Knowledge Base tab."],
       pages: [["chatbot-shell", "The Chatbot Shell"], ["test-plan", "Test plan and failure causes"], ["knowledge-base", "Build a clean knowledge base"], ["context-length", "Context length and tokens"], ["troubleshooting", "Troubleshooting"]],
       fixes: [["Can’t reach LM Studio", "Check that the server says Running and Enable CORS is on.", "start-server"],
-              ["The context is 85% full", "Start a new conversation. If it happens early, trim the knowledge base.", "context-length"],
+              ["The context is 85% full", "Start a new conversation. If it happens early, raise Context Length in LM Studio and in Settings, or trim the knowledge base.", "context-length"],
+              ["Answers stop mid-sentence", "Raise Max response tokens in Settings. 400 tokens is about 300 words.", "context-length"],
               ["Chrome blocked the connection", "Set Apps on device to Allow, then reload the page.", "toolkit--if-chrome-blocked-the-tools"]],
       leave: "Before you leave, select Save chatbot file and move it to your class folder."
     },
@@ -7801,6 +8179,25 @@ print(result)&lt;/code&gt;&lt;/pre&gt;&lt;button class=&quot;copy&quot; type=&qu
       toast("Your knowledge base is now in the Chatbot Shell. Select Measure exact size to check it.", "", function () {
         post("shell", { lmToolkit: "set-knowledge", text: prevKb, undo: true });
       });
+    }
+
+    /* the Knowledge Base Builder's "What should I set?" sends max response tokens and context length to the Shell */
+    if (d.lmToolkit === "send-settings" && from("kb", e)) {
+      show("shell");
+      post("shell", { lmToolkit: "set-settings", maxTokens: d.maxTokens, contextLength: d.contextLength });
+    }
+    if (d.lmToolkit === "set-settings-done" && from("shell", e)) {
+      if (d.undo) { toast("Undone. The Chatbot Shell’s settings are back the way they were."); return; }
+      var prevSet = d.previous && typeof d.previous === "object" ? d.previous : {};
+      var ctxNow = Number(d.contextLength) ? Number(d.contextLength).toLocaleString("en-US") : "the same number";
+      toast("Settings sent. Now set Context Length to " + ctxNow + " in LM Studio: gear icon next to the model, then Reload to apply changes.", "", function () {
+        post("shell", { lmToolkit: "set-settings", maxTokens: prevSet.maxTokens, contextLength: prevSet.contextLength, undo: true });
+      });
+    }
+    /* the Shell's "Use the calculator" link opens it in the Knowledge Base tab */
+    if (d.lmToolkit === "open-fit" && from("shell", e)) {
+      show("kb");
+      post("kb", { lmToolkit: "show-fit" });
     }
 
     if (d.lmToolkit === "set-instructions-done" && from("shell", e)) {
